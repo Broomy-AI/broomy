@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' })
@@ -35,6 +36,8 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        {/* Cookieless analytics (github.com/robennals/analytics): no cookies, no ids kept across visits. */}
+        <Script src="https://a.ennals.org/a.js" data-site="broomy" strategy="afterInteractive" />
       </body>
     </html>
   )
